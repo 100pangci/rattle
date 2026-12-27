@@ -56,7 +56,9 @@ total = refl
 
 ## Getting started
 
-You will need [rustup](https://rustup.rs/), which fetches the Rust 1.99 nightly[^4] pinned in `rust-toolchain.toml`, and a C compiler, which is used to build `mimalloc`. We have only extensively tested AnTT on x86-64 Linux and can't vouch for compilation on other targets. The build takes about 15 minutes and 9 GiB of memory.
+You will need [rustup](https://rustup.rs/), which fetches the `nightly-2026-08-15` Rust toolchain[^4] pinned in [`rust-toolchain.toml`](rust-toolchain.toml), and a C compiler, which is used to build `mimalloc`. We have only extensively tested AnTT on x86-64 Linux and can't vouch for compilation on other targets. The build takes about 15 minutes and 9 GiB of memory.
+
+Run the following from `antt/` so rustup picks up the pinned toolchain. With Cargo’s default target directory, the resulting binaries are `target/release/antt` and `target/release/antt-core`.
 
 ```sh
 cargo build --release -p antt -p antt-core

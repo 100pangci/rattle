@@ -4,7 +4,7 @@ The Rattle compiler is written in Rattle, so something else has to compile it fi
 
 ## Stages
 
-`bootstrap.sh` runs a fixed schedule, similar to rustc's.
+`bootstrap.sh` runs a fixed schedule, similar to rustc's. The table describes a build with no argument. When passed a compiler executable, the script uses it in place of AnTT to build stage 1. The script compares the complete stage 4 and stage 5 directories in both modes and installs `build/rattle` only after they match.
 
 | Stage | Built by | Result |
 |---|---|---|
