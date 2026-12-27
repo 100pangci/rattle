@@ -14,17 +14,20 @@ The `README.md` files in each sub-directory contain more information about using
 
 ## Building
 
-Build using Lean, installed through [elan](https://github.com/leanprover/elan). To build and use the AnTT versions, follow the build instructions in the `antt` folder. The location of AnTT is controlled through an environment variable:
+Build using Lean, installed through [elan](https://github.com/leanprover/elan). To build and use the AnTT versions, first build AnTT from the sibling `antt/` directory. The location of AnTT is controlled through an environment variable:
 
 | Variable | Folder | If unset |
 |---|---|---|
 | `ANTT_HOME` | AnTT, with `lib` and either `bin/antt` or `target/release/antt` | `antt` comes from `PATH`, and finds its libraries only if `env.sh` has already run with `ANTT_HOME` set |
 
-```
-export ANTT_HOME=/path/to/antt-checkout
+From `x86-model/` in this checkout, after building AnTT with Cargo’s default target directory, run the following commands.
+
+```sh
+export ANTT_HOME="$(cd ../antt && pwd)"
+./env.sh ./build_all.sh
 ```
 
-The `env.sh` script puts AnTT on `PATH` and links its libraries. Use `./env.sh ./build_all.sh` to build all Lean and AnTT components, or `lake build` for the Lean ones alone. `x86-run` needs x86-64 Linux and a C compiler, and Linux 6.7 or later to run processes. Both builds leave it out on other systems.
+Run `env.sh` as an executable. It expects an absolute `ANTT_HOME` containing `lib/native`, puts AnTT on `PATH` for the child process and links `antt.lib` to the library directory. `build_all.sh` builds the Lean components and runs `antt check` on both `x86/antt/X86` and `x86-user/antt/X86User`. For the Lean components alone, run `lake build` without the wrapper. `x86-run` needs x86-64 Linux and a C compiler, and Linux 6.7 or later to run processes. Both builds leave it out on other systems.
 
 ## Demo
 

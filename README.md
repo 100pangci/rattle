@@ -60,6 +60,8 @@ The compiler itself is [bootstrapped directly from AnTT](rattle/README.md#bootst
 
 ## Getting Started
 
+Run the commands in each guide from its own directory. The [AnTT build](antt/README.md#getting-started) uses Cargo from `antt/`, the [Rattle bootstrap](rattle/README.md#building-from-source) uses `rattle/`, and the [processor model](x86-model/README.md#building) uses `x86-model/`. You can build AnTT or the processor model independently of the Rattle compiler.
+
 - To write Rattle programs, [build the compiler](rattle/README.md#building-from-source) and read [the guide](rattle/docs/GUIDE.md).
 - To learn AnTT, read [the primer](antt/docs/primer.md).
 - To work with an AI model, give it [the two skills](skills). They follow the Agent Skills format, so you can copy them into your tool's folder of skills.
